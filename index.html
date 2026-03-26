@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>System Protocol</title>
+
+<style>
+body{
+  background:black;
+  color:#00ff00;
+  font-family:monospace;
+  text-align:center;
+  padding-top:15%;
+  overflow:hidden;
+}
+
+#barBox{
+  width:80%;
+  margin:auto;
+  border:1px solid #00ff00;
+}
+
+#bar{
+  height:20px;
+  width:0%;
+  background:#00ff00;
+}
+
+.flash{
+  animation: flash 0.2s infinite;
+}
+
+@keyframes flash{
+  0%{background:black;}
+  50%{background:#001100;}
+  100%{background:black;}
+}
+</style>
+</head>
+
+<body>
+
+<h2 id="status">Inicializando protocolo...</h2>
+
+<div id="barBox">
+  <div id="bar"></div>
+</div>
+
+<p id="log"></p>
+
+<audio id="beep">
+<source src="https://www.soundjay.com/button/beep-07.wav">
+</audio>
+
+<script>
+
+let bar = document.getElementById("bar");
+let status = document.getElementById("status");
+let log = document.getElementById("log");
+let beep = document.getElementById("beep");
+
+let progress = 0;
+
+const messages = [
+"Detectando dispositivo...",
+"Coletando idioma principal...",
+"Analisando memes locais...",
+"Corrigindo sotaque...",
+"Sincronizando inglês internacional...",
+"Removendo excesso de brasileiro...",
+"Aplicando atualização linguística..."
+];
+
+let i = 0;
+
+function detectDevice(){
+ let ua = navigator.userAgent;
+ if(ua.match(/iPhone|iPad|iOS/i)){
+   return "iPhone 🍎 detectado";
+ } else {
+   return "Android 🤖 detectado";
+ }
+}
+
+status.innerHTML = detectDevice();
+
+let scan = setInterval(()=>{
+
+ progress += Math.random()*8;
+ bar.style.width = progress + "%";
+
+ if(i < messages.length && progress > (i+1)*12){
+   log.innerHTML = messages[i];
+   beep.play();
+   i++;
+ }
+
+ if(progress >= 100){
+   clearInterval(scan);
+
+   document.body.classList.add("flash");
+
+   status.innerHTML =
+   "⚠️ ATIVANDO MODO INGLÊS ⚠️";
+
+   log.innerHTML = "PLEASE WAIT...";
+
+   setTimeout(()=>{
+     window.location.href =
+     "https://www.youtube.com/shorts/IvC4r0tif6E";
+   },3000);
+ }
+
+},120);
+
+</script>
+
+</body>
+</html>
